@@ -1046,3 +1046,15 @@ def main():
 
 if __name__ == '__main__':
     sys.exit(main())
+
+def render_boxed(text: str, font: str = DEFAULT_FONT) -> str:
+    """Render FIGlet text surrounded by a custom Unicode border."""
+    ascii_art = figlet_format(text, font=font)
+    lines = [line for line in ascii_art.splitlines() if line.strip()]
+    if not lines:
+        return ""
+    width = max(len(line) for line in lines)
+    top = "╔" + "═" * (width + 2) + "╗"
+    bottom = "╚" + "═" * (width + 2) + "╝"
+    boxed_lines = [f"║ {line.ljust(width)} ║" for line in lines]
+    return "\n".join([top, *boxed_lines, bottom])
